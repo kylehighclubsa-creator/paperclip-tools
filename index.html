@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paperclip — free PDF and image tools by QR.co</title>
+  <meta name="description" content="Merge, split, shrink and convert PDFs. Compress, resize, crop and convert images. Free, and your files never leave your device.">
+  <meta property="og:title" content="Paperclip — free PDF and image tools by QR.co">
+  <meta property="og:description" content="Drop your files, pick one thing, download. Everything happens in your browser.">
+  <meta name="theme-color" content="#f6f1ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M21 9v13a5 5 0 0 1-10 0V7a3.5 3.5 0 0 1 7 0v14a2 2 0 0 1-4 0V10' fill='none' stroke='%23e2702f' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="./" aria-label="Paperclip home">
+      <svg class="clip" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 9v13a5 5 0 0 1-10 0V7a3.5 3.5 0 0 1 7 0v14a2 2 0 0 1-4 0V10"/></svg>
+      <span class="wordmark">paperclip</span>
+      <span class="by">by QR.co</span>
+    </a>
+    <p class="private"><span class="lock" aria-hidden="true"></span>Your files never leave this device</p>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>PDFs and images, sorted.</h1>
+      <p>Drop files in. Pick one thing. Download.</p>
+    </section>
+
+    <div id="drop" class="drop" role="button" tabindex="0" aria-label="Choose PDFs or images">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 31V13m0 0-7 7m7-7 7 7M10 30v5a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-5"/></svg>
+      <strong>Drop PDFs or images here</strong>
+      <span>or tap to choose · on a phone you can use the camera</span>
+      <span class="kinds">PDF · JPG · PNG · WebP · HEIC (Safari)</span>
+    </div>
+    <input id="picker" type="file" accept="application/pdf,.pdf,image/*,.heic,.heif" multiple hidden>
+
+    <section id="work" class="work" hidden>
+      <div class="work-head">
+        <p id="summary" class="summary"></p>
+        <div class="head-actions">
+          <button type="button" id="addMore" class="ghost">+ Add files</button>
+          <button type="button" id="clear" class="ghost">Start over</button>
+        </div>
+      </div>
+
+      <div id="files" class="files"></div>
+
+      <div class="panel">
+        <div id="tools" class="tools" role="toolbar" aria-label="What to do"></div>
+        <div id="cropStage" class="crop" hidden>
+          <div class="frame">
+            <img alt="Crop preview">
+            <div id="cropBox" class="crop-box">
+              <i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i>
+            </div>
+          </div>
+        </div>
+        <div id="options" class="options"></div>
+        <p id="hint" class="hint" hidden></p>
+        <div class="go-row">
+          <button type="button" id="go" class="go">Go</button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden>
+        <div class="result-head">
+          <div>
+            <h2 id="resultTitle">Ready</h2>
+            <p id="resultMeta" class="muted"></p>
+          </div>
+          <button type="button" id="download" class="go">Download</button>
+        </div>
+        <ul id="resultList" class="result-list"></ul>
+        <div class="result-actions">
+          <button type="button" id="again" class="ghost">Do something else with these</button>
+          <button type="button" id="restart" class="ghost">New files</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="what">
+      <div>
+        <h3>PDF</h3>
+        <p>Merge · split · remove, turn or reorder pages · page numbers · watermark · shrink · PDF to JPG or PNG</p>
+      </div>
+      <div>
+        <h3>Images</h3>
+        <p>Compress · resize · crop · rotate · convert to JPG, PNG or WebP · watermark · images to PDF</p>
+      </div>
+      <div>
+        <h3>Private</h3>
+        <p>Everything runs in your browser. Nothing is uploaded, so there’s nothing to delete afterwards.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Paperclip by QR.co · free, no sign-up, no uploads</span>
+  </footer>
+
+  <a class="payfwd" href="https://pay.ikhokha.com/qrco/mpr/payitforward" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.4h2c.8-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+    Pay it forward
+  </a>
+
+  <div class="dropveil" aria-hidden="true"><span>Drop to add</span></div>
+  <div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>
